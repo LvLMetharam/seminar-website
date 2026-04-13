@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BREAKING THE STIGMA: Mental Health Awareness and Support</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Optima:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #f7faf7;
+      color: #2f3e2f;
+      font-family: "Poppins", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    nav {
+      background: linear-gradient(90deg, #6d8b74, #4b6043);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 10;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    nav h2 {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 300;
+      letter-spacing: 1px;
+      font-size: 1.9em;
+      color: #f9f9f4;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      color: #f7f7f7;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #d8e7d2;
+    }
+
+    /* SLIDESHOW BACKGROUND */
+    .slideshow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .slideshow img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      opacity: 0;
+      transition: opacity 2.5s ease-in-out;
+      filter: brightness(0.8) contrast(1.05);
+    }
+
+    .slideshow img.active { opacity: 1; z-index: 2; }
+
+    /* OVERLAY */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(243, 239, 232, 0.5);
+      backdrop-filter: blur(5px);
+      z-index: -1;
+    }
+
+    /* HERO CONTENT */
+    .container {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #2e4032;
+      animation: fadeIn 2s ease;
+      padding: 0 20px;
+    }
+
+    h1 {
+      font-family: 'Optima', sans-serif;
+      font-size: 3.4em;
+      color: #4b6043;
+      text-shadow: 1px 1px 6px rgba(0,0,0,0.15);
+      margin-bottom: 10px;
+      animation: fadeInUp 2s ease forwards;
+    }
+
+    h3 {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      color: #6a8069;
+      margin-bottom: 50px;
+      font-size: 1.9em;
+      animation: fadeInUp 2.5s ease forwards;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .btn {
+      padding: 14px 45px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05em;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      text-decoration: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .btn-register, .btn-participants, .btn-view {
+      background: linear-gradient(135deg, #9bb898, #6d8b74);
+      color: white;
+    }
+
+    .btn-register:hover, .btn-participants:hover, .btn-view:hover {
+      background: linear-gradient(135deg, #6d8b74, #4b6043);
+      transform: translateY(-3px);
+    }
+
+    /* QUOTES SECTION */
+    .quotes-section {
+      background: linear-gradient(to bottom, #6d8b74, #4b6043);
+      color: #f3efe8;
+      padding: 100px 20px;
+      text-align: center;
+    }
+
+    .quotes-section h2 {
+      font-family: 'Optima', sans-serif;
+      font-size: 2.2em;
+      margin-bottom: 50px;
+      letter-spacing: 1px;
+      color: #e9f0e7;
+    }
+
+    .quotes-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .quote-card {
+      background: #f7faf7;
+      color: #2f3e2f;
+      border-radius: 15px;
+      width: 280px;
+      padding: 35px 25px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      font-style: italic;
+      font-size: 1.1em;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 0.8s ease all;
+    }
+
+    .quote-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ARTICLES SECTION */
+    .articles {
+      background: rgba(255, 255, 255, 0.95);
+      margin: 80px auto;
+      border-radius: 25px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      padding: 60px 20px;
+      max-width: 1100px;
+    }
+
+    .articles h2 {
+      text-align: center;
+      font-family: 'Optima', sans-serif;
+      font-size: 2.4em;
+      color: #4b6043;
+      margin-bottom: 10px;
+    }
+
+    .articles p {
+      text-align: center;
+      color: #4b4b4b;
+      font-size: 1.05em;
+      max-width: 600px;
+      margin: 0 auto 50px;
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .article-card {
+      background: white;
+      text-align: center;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .article-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .article-card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.15);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 35px;
+      background: #4b6043;
+      color: #e9f0e7;
+      font-size: 0.95em;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h2>Wellness Seminar 2025</h2>
+    <ul>
+      <li><a href="{{ url_for('index') }}">Home</a></li>
+      <li><a href="{{ url_for('register') }}">Register</a></li>
+      <li><a href="{{ url_for('participants') }}">Participants</a></li>
+      <li><a href="{{ url_for('view') }}">View Records</a></li>
+    </ul>
+  </nav>
+
+  <!-- Slideshow Background -->
+  <div class="slideshow">
+    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1500&q=80" class="active">
+    <img src="https://images.squarespace-cdn.com/content/v1/657788b7aa86f12891214817/4241bba5-2a42-4b12-86a9-e9f5a8df167a/back-view-women-meditating-outdoors-+MEDITATION+RETREAT.jpg?format=1500w">
+    <img src="https://bookretreats.com/cdn-cgi/image/width=1200,quality=65,f=auto,sharpen=1,fit=cover,gravity=auto/assets/photo/retreat/0m/47k/47230/p_1925886/1000_1741948527.jpg">
+    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/19/bb/7f/b3/happy-feet-relaxation.jpg?w=700&h=400&s=1">
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay"></div>
+
+  <!-- Hero Section -->
+  <div class="container">
+    <h1>Breaking The Stigma</h1>
+    <h3>Mental Health Awareness and Support Seminar</h3>
+    <div class="buttons">
+      <a href="{{ url_for('register') }}" class="btn btn-register">Register Now!</a>
+    </div>
+  </div>
+
+  <!-- Daily Reminder -->
+  <section class="quotes-section">
+    <h2>🌿 A Daily Reminder 🌿</h2>
+    <div class="quotes-container">
+      <div class="quote-card">“You don’t have to control your thoughts. You just have to stop letting them control you.” – Dan Millman</div>
+      <div class="quote-card">“Healing takes time, and asking for help is a courageous step.” – Mariska Hargitay</div>
+      <div class="quote-card">“Your mental health is a priority. Your happiness is essential. Your self-care is a necessity.”</div>
+    </div>
+  </section>
+
+  <!-- Articles Section -->
+  <section class="articles">
+    <h2>Mental Health Awareness Articles</h2>
+    <p>Deepen your understanding of mental health through these trusted resources. Awareness is the first step toward compassion and change 🌿</p>
+
+    <div class="articles-grid">
+      <div class="article-card">
+        <a href="https://www.snhu.edu/about-us/newsroom/health/why-is-mental-health-awareness-important" target="_blank">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=80" alt="SNHU Mental Health Awareness">
+        </a>
+        <h3>Why is Mental Health Awareness Important?</h3>
+        <p>Learn why understanding and supporting mental health is crucial for everyone — in school, work, and life.</p>
+      </div>
+
+      <div class="article-card">
+        <a href="https://www.pinerest.org/newsroom/articles/mental-health-awareness-blog/" target="_blank">
+          <img src="https://images.unsplash.com/photo-1604881991720-f91add269bed?auto=format&fit=crop&w=400&q=80" alt="Pine Rest Mental Health Awareness">
+        </a>
+        <h3>The Importance of Mental Health Awareness</h3>
+        <p>Discover how promoting mental wellness helps communities reduce stigma and build empathy for one another.</p>
+      </div>
+
+      <div class="article-card">
+        <a href="https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health" target="_blank">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=80" alt="WHO Adolescent Mental Health">
+        </a>
+        <h3>Adolescent Mental Health – WHO</h3>
+        <p>Explore WHO's insights on the growing importance of adolescent mental health and global prevention efforts.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    🌱 2025 Wellness Summit • Health is Wealth 🌱
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Slideshow
+    let current = 0;
+    const slides = document.querySelectorAll('.slideshow img');
+    function changeSlide() {
+      const prev = current;
+      current = (current + 1) % slides.length;
+      slides.forEach(slide => slide.classList.remove('active', 'prev'));
+      slides[prev].classList.add('prev');
+      slides[current].classList.add('active');
+    }
+    setInterval(changeSlide, 6000);
+
+    // Fade in quotes on scroll
+    const cards = document.querySelectorAll('.quote-card');
+    window.addEventListener('scroll', () => {
+      const trigger = window.innerHeight * 0.8;
+      cards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < trigger) card.classList.add('visible');
+      });
+    });
+  </script>
+</body>
+</html>

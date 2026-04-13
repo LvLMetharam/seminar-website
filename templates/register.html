@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register | Breaking the Stigma Seminar</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: url('https://www.nikkisplate.com/wp-content/uploads/2022/09/Sage-Green-Aesthetic-Wallpaper-16.png') no-repeat center center fixed;
+      background-size: cover;
+      color: #2e4032;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 1100px;
+      height: 90vh;
+      background: white;
+      border-radius: 20px;
+      display: flex;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    /* LEFT SIDE */
+    .left {
+      background: linear-gradient(135deg, #6d8b74, #4b6043);
+      color: white;
+      width: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      text-align: left;
+      padding: 50px 60px 50px 80px;
+      clip-path: polygon(0 0, 90% 0, 70% 100%, 0% 100%);
+    }
+
+    .left h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.6em;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .left p {
+      font-size: 0.95em;
+      line-height: 1.6;
+      max-width: 260px;
+      margin-bottom: 25px;
+    }
+
+    /* SEARCH BOX (LEFT SIDE) */
+    .search-container {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      margin-bottom: 30px;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 8px;
+      background-color: #f4f7f4;
+      font-size: 0.9em;
+      color: #2f3e2f;
+    }
+
+    #searchInput:focus {
+      outline: none;
+      box-shadow: 0 0 6px rgba(255,255,255,0.5);
+    }
+
+    #suggestions {
+      position: absolute;
+      top: 42px;
+      left: 0;
+      right: 0;
+      background: white;
+      border-radius: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 180px;
+      overflow-y: auto;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      color: #2f3e2f;
+      font-size: 0.9em;
+      z-index: 100;
+    }
+
+    #suggestions li {
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    #suggestions li:hover { background: #e9f0e7; }
+
+    .left a {
+      background: white;
+      color: #4b6043;
+      padding: 10px 25px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .left a:hover { background: #e2e8dc; }
+
+    /* RIGHT SIDE */
+    .right {
+      width: 50%;
+      padding: 40px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      background-color: rgba(252, 251, 248, 0.95);
+      backdrop-filter: blur(8px);
+      overflow-y: auto;
+    }
+
+    h2 {
+      text-align: center;
+      font-family: "Lucida Calligraphy", cursive;
+      color: #4b6043;
+      margin-bottom: 25px;
+      font-size: 1.6em;
+    }
+
+    form {
+      width: 100%;
+      max-width: 450px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #c5cdbf;
+      border-radius: 8px;
+      background-color: #f7f5f0;
+      font-size: 0.95em;
+      transition: 0.3s;
+    }
+
+    textarea { resize: none; }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #739072;
+      box-shadow: 0 0 5px rgba(115,144,114,0.3);
+    }
+
+    .package-options {
+      background: #f2f1eb;
+      border-radius: 10px;
+      padding: 15px 20px;
+      margin-top: 10px;
+    }
+
+    .package-options label {
+      display: block;
+      margin: 6px 0;
+      font-weight: 500;
+    }
+
+    .register-btn {
+      background: linear-gradient(135deg, #739072, #8ca87b);
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 1em;
+      border-radius: 25px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.3s;
+      font-weight: 600;
+    }
+
+    .register-btn:hover {
+      background: linear-gradient(135deg, #5f7c5c, #809d73);
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .wrapper { flex-direction: column; height: auto; }
+      .left { width: 100%; clip-path: none; border-radius: 20px 20px 0 0; }
+      .right { width: 100%; padding: 30px; }
+      .search-container { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <!-- LEFT PANEL -->
+    <div class="left">
+      <h1>Breaking the Stigma</h1>
+      <p>Be part of the movement <br> healing and understanding.</p>
+
+      <!-- 🔍 Search Box -->
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search participant..." autocomplete="off">
+        <ul id="suggestions"></ul>
+      </div>
+
+      <a href="{{ url_for('index') }}">Back to Home</a>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right">
+      <h2>Mental Health Awareness and Support Seminar</h2>
+
+      <!-- Registration Form -->
+      <form action="{{ url_for('save_registration') }}" method="POST">
+        <input type="text" name="fullname" placeholder="Full Name" required>
+        <input type="text" name="institution" placeholder="Institution" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="text" name="contact" placeholder="Contact No." required>
+        <textarea name="address" rows="2" placeholder="Address" required></textarea>
+        <input type="date" name="date" required>
+        <input type="text" name="position" placeholder="Position" required>
+        <input type="text" name="department" placeholder="Department" required>
+
+        <div class="package-options">
+          <label><input type="radio" name="package" value="Seminar Only - ₱1000" required> ₱1000 – Seminar Only</label>
+          <label><input type="radio" name="package" value="Seminar with Accommodation - ₱2000"> ₱2000 – Seminar w/ Accommodation</label>
+          <label><input type="radio" name="package" value="Seminar with Accommodation and Food - ₱3000"> ₱3000 – Seminar w/ Accommodation & Food</label>
+        </div>
+
+        <label for="reference_number" style="font-weight:600;">Reference Number (Optional):</label>
+        <input type="text" name="reference_number" id="reference_number" placeholder="Enter Reference Number if paid">
+
+        <button type="submit" class="register-btn">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 🔍 Smart Search + Autofill JS -->
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const searchInput = document.getElementById("searchInput");
+    const suggestionsList = document.getElementById("suggestions");
+    const refField = document.getElementById("reference_number");
+    const dateField = document.querySelector('input[name="date"]');
+    const today = new Date().toISOString().split("T")[0];
+
+    // Set default date
+    if (!dateField.value) dateField.value = today;
+
+    searchInput.addEventListener("input", async () => {
+      const query = searchInput.value.trim();
+      if (query.length < 2) {
+        suggestionsList.innerHTML = "";
+        return;
+      }
+
+      try {
+        const response = await fetch(`/search_suggestions?query=${encodeURIComponent(query)}`);
+        const data = await response.json();
+
+        suggestionsList.innerHTML = "";
+        if (data.length === 0) {
+          suggestionsList.innerHTML = "<li style='padding:8px; color:#888;'>No results found</li>";
+          return;
+        }
+
+        data.forEach(item => {
+          const li = document.createElement("li");
+          li.textContent = `${item.fullname} – ${item.institution}`;
+          li.addEventListener("click", () => {
+            searchInput.value = item.fullname;
+            suggestionsList.innerHTML = "";
+
+            // Autofill form fields
+            document.querySelector('input[name="fullname"]').value = item.fullname || '';
+            document.querySelector('input[name="institution"]').value = item.institution || '';
+            document.querySelector('input[name="email"]').value = item.email || '';
+            document.querySelector('input[name="contact"]').value = item.contact || '';
+            document.querySelector('textarea[name="address"]').value = item.address || '';
+            document.querySelector('input[name="position"]').value = item.position || '';
+            document.querySelector('input[name="department"]').value = item.department || '';
+
+            // Date autofill
+            dateField.value = item.date || today;
+
+            // Reference number handling
+            if (item.reference_number) {
+              refField.value = item.reference_number;
+              refField.readOnly = true;
+              refField.style.backgroundColor = "#e9e9e9";
+              refField.style.cursor = "not-allowed";
+            } else {
+              refField.value = "";
+              refField.readOnly = false;
+              refField.style.backgroundColor = "#f7f5f0";
+              refField.style.cursor = "text";
+            }
+          });
+          suggestionsList.appendChild(li);
+        });
+
+      } catch (err) {
+        console.error("Error fetching search results:", err);
+      }
+    });
+  });
+  </script>
+</body>
+</html>

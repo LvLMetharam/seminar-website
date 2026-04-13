@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Participants | Breaking the Stigma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: url('https://i.etsystatic.com/21617245/r/il/4d5eb7/4150395072/il_fullxfull.4150395072_68zf.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #2e4032;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Mist Overlay Animation */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(233, 240, 231, 0.7);
+      backdrop-filter: blur(3px);
+      animation: mistMove 40s linear infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes mistMove {
+      from { background-position: 0 0; }
+      to { background-position: 100% 100%; }
+    }
+
+    /* Navbar */
+    nav {
+      width: 100%;
+      background: linear-gradient(90deg, #6d8b74, #4b6043);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      position: fixed;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    nav h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.9em;
+      color: #f3efe8;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      color: #f3efe8;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #d9e5d8;
+    }
+
+    /* Header Section */
+    header {
+      margin-top: 120px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 1s ease;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3em;
+      color: #2f3e2f;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      font-size: 1.1em;
+      color: #4d6a4e;
+      margin-bottom: 40px;
+    }
+
+    /* Fade-in Animation */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Search Section */
+    .search-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 40px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(8px);
+      padding: 14px 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .search-bar input {
+      width: 320px;
+      padding: 10px 15px;
+      border: 2px solid #a4b7a3;
+      border-radius: 8px;
+      font-size: 1em;
+      outline: none;
+      background-color: rgba(255,255,255,0.85);
+      transition: 0.3s ease;
+    }
+
+    .search-bar input:focus {
+      border-color: #739072;
+      box-shadow: 0 0 6px rgba(115,144,114,0.3);
+    }
+
+    .btn-search, .btn-clear {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95em;
+      transition: all 0.3s ease;
+    }
+
+    .btn-search {
+      background-color: #739072;
+      color: #fff;
+    }
+
+    .btn-clear {
+      background-color: #c4d7b2;
+      color: #2e4032;
+      text-decoration: none;
+    }
+
+    .btn-search:hover { background-color: #5e7c5c; }
+    .btn-clear:hover { background-color: #b8cda9; }
+
+    /* Grid + Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      width: 100%;
+      max-width: 1200px;
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px 20px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: all 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 20px rgba(115, 144, 114, 0.25);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .avatar {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #739072, #9bb894);
+      color: white;
+      font-size: 1.5em;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+    }
+
+    .name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.8em;
+      color: #2e4032;
+      margin-bottom: 5px;
+    }
+
+    .institution {
+      font-size: 0.95em;
+      color: #607763;
+      margin-bottom: 10px;
+    }
+
+    /* Back Button */
+    .back-btn {
+      margin-top: 50px;
+      background: linear-gradient(135deg, #739072, #8ba88b);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .back-btn:hover {
+      background: linear-gradient(135deg, #5e7c5c, #739072);
+      transform: translateY(-2px);
+    }
+
+    /* Decorative Divider */
+    .divider {
+      width: 80%;
+      height: 1px;
+      background: #c7d5c6;
+      margin: 60px auto 40px;
+      opacity: 0.8;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer {
+  background: linear-gradient(135deg, #6d8b74, #4b6043);
+  color: #f3efe8;
+  text-align: center;
+  padding: 50px 20px;
+  font-size: 0.95em;
+  line-height: 1.8;
+  margin-top: auto;
+  width: 100%;
+  position: relative;
+  z-index: 5;  /* ensures it's above blurred overlay */
+  box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.1);
+}
+
+    footer a {
+      color: #d9e5d8;
+      text-decoration: none;
+      margin: 0 10px;
+      transition: 0.3s;
+    }
+
+    footer a:hover { color: white; }
+
+    /* Floating Leaf Animation */
+    .leaves::before, .leaves::after {
+      content: '';
+      position: fixed;
+      top: -10px;
+      width: 20px;
+      height: 20px;
+      background: rgba(115,144,114,0.2);
+      border-radius: 50%;
+      animation: floatLeaf 12s infinite ease-in-out alternate;
+      z-index: 0;
+    }
+
+    .leaves::after {
+      left: 80%;
+      animation-delay: 5s;
+    }
+
+    @keyframes floatLeaf {
+      from { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+      to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="leaves"></div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h2>Breaking the Stigma</h2>
+    <ul>
+      <li><a href="{{ url_for('index') }}">Home</a></li>
+      <li><a href="{{ url_for('register') }}">Register</a></li>
+      <li><a href="{{ url_for('participants') }}">Participants</a></li>
+      <li><a href="{{ url_for('view') }}">View Records</a></li>
+    </ul>
+  </nav>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Break the Stigma Participants</h1>
+    <p class="subtitle">Those who’ve joined our journey to healing and awareness</p>
+  </header>
+
+  <!-- SEARCH -->
+  <div class="search-container">
+    <form action="{{ url_for('participants') }}" method="get" class="search-bar">
+      <input type="text" name="search" placeholder="Search by name or institution" value="{{ search_query }}">
+      <button type="submit" class="btn-search">Search</button>
+      <a href="{{ url_for('clear_search') }}" class="btn-clear">Clear</a>
+    </form>
+  </div>
+
+  <!-- PARTICIPANT GRID -->
+  <div class="grid">
+    {% if participants %}
+      {% for p in participants %}
+      <div class="card">
+        <div class="avatar">{{ p.fullname[0]|upper if p.fullname else '?' }}</div>
+        <div class="name">{{ p.fullname or 'Unknown' }}</div>
+        <div class="institution">{{ p.institution or 'N/A' }}</div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p style="text-align:center; grid-column:1/-1; color:#607763; font-family:'Great Vibes', cursive; font-size:1.5em;">
+        No participants found.
+      </p>
+    {% endif %}
+  </div>
+
+  <a href="{{ url_for('index') }}" class="back-btn">← Back to Home</a>
+
+  <div class="divider"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>Breaking the Stigma Seminar 2025</strong><br>
+    Promoting Wellness, Compassion, and Growth</p>
+    <p>
+      <a href="#">About</a> | 
+      <a href="#">Privacy Policy</a> | 
+      <a href="#">Contact Us</a>
+    </p>
+  </footer>
+</body>
+</html>
